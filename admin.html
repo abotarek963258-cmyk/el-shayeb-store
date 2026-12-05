@@ -1,14 +1,223 @@
+
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>لوحة إدارة الشايب ستور</title><link rel="stylesheet" href="admin.css"><script src="config.js"></script><script defer src="admin.js"></script></head><body>
-<header class="admin-top"><a href="index.html">← عرض المتجر</a><div><b>الشايب ستور</b><small>لوحة التحكم</small></div></header>
-<main class="admin-wrap"><div id="notice" class="notice" aria-live="polite"></div>
-<section id="loginPanel" class="panel login"><span class="mark">S</span><h1>دخول الإدارة</h1><p>أدخل مفتاح الإدارة للوصول إلى لوحة التحكم.</p><input id="adminKey" type="password" placeholder="مفتاح الإدارة" autocomplete="current-password"><button id="loginBtn" class="primary">تسجيل الدخول</button><small>لا تضع مفتاح الإدارة داخل ملفات الموقع أو تشاركه مع أي شخص.</small></section>
-<section id="dashboard" hidden>
-<div class="admin-heading"><div><span>EL SHAYEB STORE</span><h1>إدارة المتجر</h1></div><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
-<div class="stats"><div class="stat"><small>إجمالي المنتجات</small><b id="statTotal">—</b></div><div class="stat"><small>المنتجات النشطة</small><b id="statActive">—</b></div><div class="stat"><small>العروض</small><b id="statOffers">—</b></div></div>
-<section class="panel"><h2 id="formTitle">إضافة منتج جديد</h2><form id="productForm" class="form-grid">
-<input type="hidden" id="productId"><label>اسم المنتج<input id="name" required maxlength="120"></label><label>القسم<input id="category" list="categories" required><datalist id="categories"><option>موبايلات</option><option>مستعمل</option><option>إكسسوارات</option><option>سماعات</option><option>ساعات</option></datalist></label>
-<label>الماركة<input id="brand"></label><label>الحالة<select id="condition"><option>جديد</option><option>مستعمل</option></select></label><label>السعر<input id="price" type="number" min="0" step="0.01"></label><label>السعر قبل الخصم<input id="oldPrice" type="number" min="0" step="0.01"></label><label>سعر العرض<input id="offerPrice" type="number" min="0" step="0.01"></label><label class="wide">رابط صورة المنتج<input id="image" type="url" placeholder="https://..."></label><label class="wide">وصف ومواصفات المنتج<textarea id="description" rows="3"></textarea></label>
-<label class="check"><input id="active" type="checkbox" checked> المنتج ظاهر في المتجر</label><label class="check"><input id="showHome" type="checkbox"> عرض في الرئيسية</label><label class="check"><input id="isOffer" type="checkbox"> منتج ضمن العروض</label><div class="wide form-actions"><button class="primary" type="submit">حفظ المنتج</button><button class="secondary" type="button" id="resetBtn">تفريغ الحقول</button></div></form></section>
-<section class="panel"><div class="list-heading"><h2>المنتجات</h2><input id="filterProducts" placeholder="بحث في المنتجات..."></div><div id="productList" class="table-wrap">جاري تحميل المنتجات...</div></section>
-</section></main></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111111">
+  <title>لوحة إدارة الشايب ستور</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+
+<body>
+<header class="topbar">
+  <a class="store-link" href="index.html">← عرض المتجر</a>
+  <div class="brand">
+    <span class="brand-mark">S</span>
+    <div>
+      <b>الشايب ستور</b>
+      <small>EL SHAYEB STORE</small>
+    </div>
+  </div>
+</header>
+
+<main class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">القائمة الرئيسية</div>
+    <a class="nav-item active" href="#overview">▦ <span>الرئيسية</span></a>
+    <a class="nav-item" href="#product-editor">＋ <span>إضافة منتج</span></a>
+    <a class="nav-item" href="#products-section">▤ <span>المنتجات</span></a>
+    <div class="sidebar-bottom">
+      <span class="online-dot"></span>
+      نظام إدارة المتجر
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <div id="notice" class="notice" aria-live="polite"></div>
+
+    <section id="loginPanel" class="login-screen">
+      <div class="login-card">
+        <span class="login-logo">S</span>
+        <span class="eyebrow">EL SHAYEB STORE</span>
+        <h1>مرحباً بعودتك</h1>
+        <p>سجل دخولك للوصول إلى لوحة إدارة المتجر.</p>
+        <label for="adminKey">مفتاح الإدارة</label>
+        <input id="adminKey" type="password"
+          placeholder="أدخل مفتاح الإدارة"
+          autocomplete="current-password">
+        <button id="loginBtn" class="primary full">تسجيل الدخول</button>
+        <small>بيانات الدخول خاصة بالإدارة فقط.</small>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div id="overview" class="page-heading">
+        <div>
+          <span class="eyebrow">CONTROL CENTER</span>
+          <h1>لوحة التحكم</h1>
+          <p>إدارة ومتابعة منتجات الشايب ستور</p>
+        </div>
+        <button id="logoutBtn" class="secondary">تسجيل الخروج ↗</button>
+      </div>
+
+      <div class="welcome-strip">
+        <div>
+          <span>أهلاً بك في</span>
+          <h2>إدارة الشايب ستور</h2>
+          <p>كل أدوات إدارة متجرك في مكان واحد.</p>
+        </div>
+        <div class="welcome-symbol">S</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STORE OVERVIEW</span>
+          <h2>ملخص المتجر</h2>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-icon">▤</span>
+          <small>إجمالي المنتجات</small>
+          <b id="statTotal">—</b>
+          <span class="stat-caption">كل المنتجات المسجلة</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✓</span>
+          <small>المنتجات النشطة</small>
+          <b id="statActive">—</b>
+          <span class="stat-caption">المنتجات الظاهرة بالمتجر</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">٪</span>
+          <small>العروض</small>
+          <b id="statOffers">—</b>
+          <span class="stat-caption">المنتجات المحددة كعروض</span>
+        </div>
+      </div>
+
+      <section id="product-editor" class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">PRODUCT MANAGEMENT</span>
+            <h2 id="formTitle">إضافة منتج جديد</h2>
+            <p>أدخل بيانات المنتج واحفظها في قاعدة البيانات.</p>
+          </div>
+          <span class="panel-icon">＋</span>
+        </div>
+
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="productId">
+
+          <label>اسم المنتج
+            <input id="name" required maxlength="120"
+              placeholder="مثال: iPhone 15 Pro">
+          </label>
+
+          <label>القسم
+            <input id="category" list="categories" required
+              placeholder="اختر أو اكتب القسم">
+            <datalist id="categories">
+              <option>موبايلات</option>
+              <option>مستعمل</option>
+              <option>إكسسوارات</option>
+              <option>سماعات</option>
+              <option>ساعات</option>
+            </datalist>
+          </label>
+
+          <label>الماركة
+            <input id="brand" placeholder="Apple / Samsung...">
+          </label>
+
+          <label>حالة المنتج
+            <select id="condition">
+              <option>جديد</option>
+              <option>مستعمل</option>
+            </select>
+          </label>
+
+          <label>السعر
+            <input id="price" type="number" min="0" step="0.01"
+              placeholder="0.00">
+          </label>
+
+          <label>السعر قبل الخصم
+            <input id="oldPrice" type="number" min="0" step="0.01"
+              placeholder="0.00">
+          </label>
+
+          <label>سعر العرض
+            <input id="offerPrice" type="number" min="0" step="0.01"
+              placeholder="0.00">
+          </label>
+
+          <label class="wide">رابط صورة المنتج
+            <input id="image" type="url"
+              placeholder="https://...">
+          </label>
+
+          <label class="wide">الوصف والمواصفات
+            <textarea id="description" rows="4"
+              placeholder="اكتب مواصفات المنتج وتفاصيله..."></textarea>
+          </label>
+
+          <div class="options-box wide">
+            <div class="options-title">إعدادات ظهور المنتج</div>
+            <label class="check-option">
+              <input id="active" type="checkbox" checked>
+              <span>المنتج ظاهر في المتجر</span>
+            </label>
+            <label class="check-option">
+              <input id="showHome" type="checkbox">
+              <span>عرض المنتج في الصفحة الرئيسية</span>
+            </label>
+            <label class="check-option">
+              <input id="isOffer" type="checkbox">
+              <span>إضافة المنتج إلى العروض</span>
+            </label>
+          </div>
+
+          <div class="form-actions wide">
+            <button class="primary" type="submit">حفظ المنتج</button>
+            <button class="secondary" type="button" id="resetBtn">
+              تفريغ الحقول
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="products-section" class="panel">
+        <div class="panel-heading products-heading">
+          <div>
+            <span class="eyebrow">YOUR INVENTORY</span>
+            <h2>إدارة المنتجات</h2>
+            <p>ابحث عن المنتجات وعدّل بياناتها أو احذفها.</p>
+          </div>
+          <span class="panel-icon">▤</span>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="filterProducts"
+            placeholder="ابحث باسم المنتج أو القسم...">
+        </div>
+
+        <div id="productList" class="table-wrap">
+          جاري تحميل المنتجات...
+        </div>
+      </section>
+
+      <footer class="admin-footer">
+        EL SHAYEB STORE — ADMIN PANEL
+      </footer>
+    </section>
+  </section>
+</main>
+</body>
+</html>
