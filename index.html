@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="الشايب ستور - موبايلات جديدة ومستعملة وإكسسوارات. تواصل معنا عبر واتساب.">
+  <title>الشايب ستور | موبايلات وإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="features.js"></script>
+</head>
+<body>
+  <div class="topline">الشايب ستور — اختار موبايلك بثقة <span>اتصل بنا: 01141579941</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span><b>الشايب ستور</b><small>EL SHAYEB STORE</small></span></a>
+    <form class="search" action="products.html"><input name="q" placeholder="دور على موبايلك أو الإكسسوار اللي محتاجه"><button aria-label="بحث">⌕</button></form>
+    <nav class="header-actions"><a href="products.html">كل المنتجات</a><a href="index.html#wishlist">♡ المفضلة <i id="wishCount">0</i></a><a href="index.html#cart">السلة <i id="cartCount">0</i></a></nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">EL SHAYEB STORE</span>
+        <h1>التكنولوجيا<br><em>على مزاجك.</em></h1>
+        <p>موبايلات جديدة ومستعملة، وإكسسوارات تختار منها اللي يناسبك.</p>
+        <div class="hero-buttons"><a class="btn primary" href="products.html">اكتشف المنتجات</a><a class="btn ghost" href="https://wa.me/201141579941">كلمنا واتساب</a></div>
+        <div class="hero-note"><span class="pulse"></span> اختيارات متنوعة وخدمة تواصل مباشرة</div>
+      </div>
+      <div class="hero-art"><div class="orange-orbit"></div><div class="phone-visual"><div class="phone-camera"></div><div class="phone-glow"></div><span>SHAYEB<br>STORE</span></div><div class="float-tag">SMART<br>CHOICE</div></div>
+    </section>
+    <section class="wrap section">
+      <div class="section-head"><div><span class="eyebrow">CATEGORIES</span><h2>تسوق حسب القسم</h2></div><a href="products.html">كل المنتجات ←</a></div>
+      <div class="category-grid">
+        <a class="category-tile" href="products.html?category=موبايلات"><b>▣</b><span>موبايلات</span></a>
+        <a class="category-tile" href="products.html?category=مستعمل"><b>↻</b><span>موبايلات مستعملة</span></a>
+        <a class="category-tile" href="products.html?category=إكسسوارات"><b>⌁</b><span>إكسسوارات</span></a>
+        <a class="category-tile" href="products.html?category=سماعات"><b>♫</b><span>سماعات</span></a>
+        <a class="category-tile" href="products.html?category=ساعات"><b>◷</b><span>ساعات ذكية</span></a>
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="section-head"><div><span class="eyebrow">FEATURED</span><h2>منتجات مختارة</h2></div><a href="products.html">عرض الكل ←</a></div>
+      <div id="homeProducts" class="product-grid"><div class="loading">جاري تحميل المنتجات...</div></div>
+    </section>
+    <section class="wrap promo">
+      <div><span class="eyebrow">NEED HELP?</span><h2>محتار تختار إيه؟</h2><p>ابعتلنا واستفسر عن الموبايل أو المنتج المناسب ليك.</p></div>
+      <a class="btn primary" href="https://wa.me/201141579941">تواصل على واتساب</a>
+    </section>
+    <section class="wrap section" id="cart">
+      <div class="section-head"><div><span class="eyebrow">YOUR CART</span><h2>سلة مشترياتك</h2></div></div>
+      <div id="cartPanel" class="empty-state">السلة فاضية حاليًا. ابدأ بإضافة المنتجات اللي عجبتك.</div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div class="brand"><span class="brand-mark">S</span><span><b>الشايب ستور</b><small>EL SHAYEB STORE</small></span></div><p>موبايلات وإلكترونيات وإكسسوارات</p><a href="tel:01141579941">01141579941</a><small>© <span id="year"></span> الشايب ستور</small></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/201141579941" aria-label="واتساب">✆</a>
+</body>
+</html>

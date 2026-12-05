@@ -1,0 +1,22 @@
+(() => {
+"use strict";
+const cfg=window.SHAYEB_CONFIG||{};
+const $=s=>document.querySelector(s);
+let key="",products=[];
+function notice(msg,type="success"){const n=$("#notice");n.textContent=msg;n.className=`notice show ${type}`;}
+async function api(action,payload={}){
+ if(!cfg.apiUrl) throw new Error("لم يتم إعداد رابط Apps Script بعد. راجع ملف config.js.");
+ const res=await fetch(cfg.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key,action,...payload})});
+ const data=await res.json();if(!res.ok||data.error)throw new Error(data.error||"حدث خطأ في الاتصال.");return data;
+}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function login(){key=$("#adminKey").value.trim();if(!key)return notice("اكتب مفتاح الإدارة أولًا.","error");try{const data=await api("list");if(!Array.isArray(data)&&!Array.isArray(data.products))throw new Error("استجابة غير متوقعة من الخادم.");products=Array.isArray(data)?data:data.products;$("#loginPanel").hidden=true;$("#dashboard").hidden=false;render();notice("تم تسجيل الدخول بنجاح.");}catch(e){key="";notice(e.message,"error");}}
+function render(){const active=products.filter(p=>p.active!==false&&String(p.active)!=="false").length;$("#statTotal").textContent=products.length;$("#statActive").textContent=active;$("#statOffers").textContent=products.filter(p=>p.isOffer===true||String(p.isOffer)==="true").length;const q=$("#filterProducts").value.toLowerCase();const list=products.filter(p=>String(p.name).toLowerCase().includes(q)||String(p.category).toLowerCase().includes(q));$("#productList").innerHTML=list.length?`<table><thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${list.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.category)}</td><td>${safe(p.offerPrice||p.price||"—")}</td><td>${p.active===false?"مخفي":"ظاهر"}</td><td><button class="secondary" data-edit="${safe(p.id)}">تعديل</button><button class="danger" data-delete="${safe(p.id)}">حذف</button></td></tr>`).join("")}</tbody></table>`:"لا توجد منتجات بعد.";}
+function reset(){ $("#productForm").reset();$("#productId").value="";$("#active").checked=true;$("#formTitle").textContent="إضافة منتج جديد";}
+function formData(){return {id:$("#productId").value||undefined,name:$("#name").value.trim(),category:$("#category").value.trim(),brand:$("#brand").value.trim(),condition:$("#condition").value,price:$("#price").value,oldPrice:$("#oldPrice").value,offerPrice:$("#offerPrice").value,image:$("#image").value.trim(),description:$("#description").value.trim(),active:$("#active").checked,showHome:$("#showHome").checked,isOffer:$("#isOffer").checked};}
+async function save(e){e.preventDefault();const p=formData();if(!p.name||!p.category)return notice("اسم المنتج والقسم مطلوبان.","error");try{await api(p.id?"edit":"add",{product:p});notice("تم حفظ المنتج.");reset();await refresh();}catch(err){notice(err.message,"error");}}
+async function refresh(){const d=await api("list");products=Array.isArray(d)?d:d.products||[];render();}
+function edit(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;$("#productId").value=p.id;["name","category","brand","condition","price","oldPrice","offerPrice","image","description"].forEach(k=>$("#"+k).value=p[k]??"");$("#active").checked=p.active!==false;$("#showHome").checked=!!p.showHome;$("#isOffer").checked=!!p.isOffer;$("#formTitle").textContent="تعديل المنتج";window.scrollTo({top:0,behavior:"smooth"});}
+async function remove(id){if(!confirm("متأكد إنك عايز تحذف المنتج؟"))return;try{await api("delete",{id});notice("تم حذف المنتج.");await refresh();}catch(e){notice(e.message,"error");}}
+document.addEventListener("DOMContentLoaded",()=>{$("#loginBtn").addEventListener("click",login);$("#adminKey").addEventListener("keydown",e=>{if(e.key==="Enter")login()});$("#productForm").addEventListener("submit",save);$("#resetBtn").addEventListener("click",reset);$("#logoutBtn").addEventListener("click",()=>{key="";products=[];$("#dashboard").hidden=true;$("#loginPanel").hidden=false;$("#adminKey").value="";});$("#filterProducts").addEventListener("input",render);$("#productList").addEventListener("click",e=>{const editBtn=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(editBtn)edit(editBtn.dataset.edit);if(del)remove(del.dataset.delete);});});
+})();
