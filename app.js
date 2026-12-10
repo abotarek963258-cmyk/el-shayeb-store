@@ -28,12 +28,13 @@ async function loadProducts(){
     console.warn(e);
   }
   products=products.filter(p=>p.active!==false && String(p.active).toLowerCase()!=="false");
-  renderHome(); renderCatalog(); renderProductDetail();
+  renderHome(); renderCatalog(); renderProductDetail(); window.dispatchEvent(new Event("shayeb:products-loaded"));
 }
 function card(p){
  const img=p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:`<span class="product-placeholder">▣</span>`;
  const price=Number(p.offerPrice||p.price||0);
- return `<article class="product-card"><a href="product.html?id=${encodeURIComponent(p.id)}"><div class="product-image">${img}</div><div class="product-info"><small class="product-category">${esc(p.category||"منتجات")}</small><h3>${esc(p.name)}</h3><div class="price">${price?money(price):"اسأل عن السعر"}</div>${p.oldPrice?`<del class="old-price">${money(p.oldPrice)}</del>`:""}</div></a><div class="card-actions"><button data-add="${esc(p.id)}">أضف للسلة</button><button class="wish" data-wish="${esc(p.id)}" aria-label="أضف للمفضلة">♡</button></div></article>`;
+ const orderText = `عايز أطلب المنتج: ${p.name}${price ? ` — السعر: ${money(price)}` : ""}`;
+ return `<article class="product-card"><a href="product.html?id=${encodeURIComponent(p.id)}"><div class="product-image">${img}</div><div class="product-info"><small class="product-category">${esc(p.category||"منتجات")}</small><h3>${esc(p.name)}</h3><div class="price">${price?money(price):"اسأل عن السعر"}</div>${p.oldPrice?`<del class="old-price">${money(p.oldPrice)}</del>`:""}</div></a><div class="card-actions"><button data-add="${esc(p.id)}">أضف للسلة</button><button class="wish" data-wish="${esc(p.id)}" aria-label="أضف للمفضلة">♡</button></div><a class="order-direct" target="_blank" rel="noopener" href="https://wa.me/${cfg.whatsapp||"201141579941"}?text=${encodeURIComponent(orderText)}">اطلب مباشرة</a></article>`;
 }
 function renderHome(){const el=$("#homeProducts");if(el){const list=products.filter(p=>p.showHome===true||String(p.showHome).toLowerCase()==="true").slice(0,8);el.innerHTML=list.length?list.map(card).join(""):'<div class="empty-state">لسه مفيش منتجات مضافة للصفحة الرئيسية.</div>';} }
 function renderCatalog(){
@@ -53,7 +54,7 @@ function renderProductDetail(){
  const el=$("#productDetail");if(!el)return;
  const id=new URLSearchParams(location.search).get("id"),p=products.find(x=>String(x.id)===String(id));
  if(!p){el.innerHTML='<div class="empty-state">المنتج غير موجود أو لم يتم نشره.</div>';return;}
- el.innerHTML=`<article class="detail-card"><div>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:'<div class="product-placeholder">▣</div>'}</div><div><small class="eyebrow">${esc(p.category||"EL SHAYEB STORE")}</small><h1>${esc(p.name)}</h1><div class="price">${p.offerPrice||p.price?money(p.offerPrice||p.price):"اسأل عن السعر"}</div><p>${esc(p.description||"للاستفسار عن تفاصيل المنتج، تواصل معنا.")}</p><p>الحالة: ${esc(p.condition||"غير محدد")}</p><div class="card-actions"><button data-add="${esc(p.id)}">أضف للسلة</button><button class="wish" data-wish="${esc(p.id)}">♡</button></div><p><a class="btn primary" href="https://wa.me/${cfg.whatsapp||"201141579941"}?text=${encodeURIComponent("استفسار عن "+p.name)}">اسأل على واتساب</a></p></div></article>`;
+ el.innerHTML=`<article class="detail-card"><div>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:'<div class="product-placeholder">▣</div>'}</div><div><small class="eyebrow">${esc(p.category||"EL SHAYEB STORE")}</small><h1>${esc(p.name)}</h1><div class="price">${p.offerPrice||p.price?money(p.offerPrice||p.price):"اسأل عن السعر"}</div><p>${esc(p.description||"للاستفسار عن تفاصيل المنتج، تواصل معنا.")}</p><p>الحالة: ${esc(p.condition||"غير محدد")}</p><div class="card-actions"><button data-add="${esc(p.id)}">أضف للسلة</button><button class="wish" data-wish="${esc(p.id)}">♡</button></div><p><a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${cfg.whatsapp||"201141579941"}?text=${encodeURIComponent("عايز أطلب المنتج: "+p.name+(p.offerPrice||p.price?" — السعر: "+money(p.offerPrice||p.price):""))}">اطلب مباشرة</a></p></div></article>`;
 }
 document.addEventListener("input",e=>{if(e.target.id==="searchInput")renderCatalog()});
 document.addEventListener("change",e=>{if(["categoryFilter","conditionFilter","sortFilter"].includes(e.target.id))renderCatalog()});
